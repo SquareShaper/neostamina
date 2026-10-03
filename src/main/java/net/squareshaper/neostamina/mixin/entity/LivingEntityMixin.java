@@ -196,6 +196,7 @@ public abstract class LivingEntityMixin extends Entity implements StaminaUsingEn
                 this.staminaRegenerationDelayTimer++;
             }
 
+            // Actually regenerate the players stamina
             if (this.staminaTickTimer > this.neostamina$getStaminaTickThreshold()
                             && this.depletedStaminaRegenerationDelayTimer > this.neostamina$getDepletedStaminaRegenerationDelayThreshold()
                             && this.staminaRegenerationDelayTimer > this.neostamina$getStaminaRegenerationDelayThreshold()) {
@@ -209,12 +210,15 @@ public abstract class LivingEntityMixin extends Entity implements StaminaUsingEn
                 this.staminaTickTimer = 0;
             }
 
+            // Use cooldown for items when out of stamina
             if (this.isUsingItem() && this.activeItemStack.isIn(Neostamina.CONTINUOUS_USING_COSTS_STAMINA) && Neostamina.SERVER_CONFIG.staminaConsumptionAndActionBlockingRules.using_item_is_blocked_by_stamina && this.neostamina$getStamina() <= 0) {
                 if (((LivingEntity) (Object) this) instanceof PlayerEntity playerEntity) {
                     playerEntity.getItemCooldownManager().set(this.activeItemStack.getItem(), Neostamina.SERVER_CONFIG.item_use_cooldown_when_no_stamina);
                 }
                 this.stopUsingItem();
             }
+
+            // Logic for loading stamina from NBT
             if (this.applyOldStamina) {
                 if (this.applyMaxStamina) {
                     this.oldStamina = this.neostamina$getHealthToStamina();
