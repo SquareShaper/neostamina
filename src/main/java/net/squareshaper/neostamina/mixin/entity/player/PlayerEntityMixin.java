@@ -50,6 +50,19 @@ public abstract class PlayerEntityMixin extends LivingEntity implements StaminaU
         if (!this.getWorld().isClient()) {
 
             this.getAttributes().addTemporaryModifiers(getNaturalStaminaModifiers());
+
+            // Exhaustion code
+            /** TODO: Change how exhaustion applies
+             * Based on how many hearts you have when you deplete your stamina
+             *
+             * For instance if you're above 5 hearts you deplete your stamina you'd get exaustion 1 for 1 minute. This is the current exaustion effect with slowness 1, fatigue 1, and weakness 1.
+             *
+             * If you're above 1 heart but less than 5 when depleting stamina you'd get exaustion 2 for 1:30, which would be like slowness 2, fatigue 2, and weakness 2.
+             *
+             * If you're at or less than 1 heart when depleting stamina you'd get exaustion 3 for 2 minutes, which would be slowness 3 fatigue 3 and weakness 3.
+             *
+             * The only way to cancel the exaustion effect before the timer runs out is by sleeping (which refills stamina), or recovering more than half of your stamina (1000 stps).
+             */
             if (Neostamina.SERVER_CONFIG.players_can_exhaust) {
                 Optional<RegistryEntry.Reference<StatusEffect>> exhausted_status_effect = Registries.STATUS_EFFECT.getEntry(Neostamina.SERVER_CONFIG.exhausted_status_effect_identifier.get());
                 if (exhausted_status_effect.isPresent()) {

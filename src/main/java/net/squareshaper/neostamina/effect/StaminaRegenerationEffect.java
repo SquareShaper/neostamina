@@ -11,6 +11,8 @@ public class StaminaRegenerationEffect extends StatusEffect {
         super(category, color);
     }
 
+    // TODO: Make milk not remove it
+
     @Override
     public boolean applyUpdateEffect(LivingEntity entity, int amplifier) {
         if (entity instanceof StaminaUsingEntity staminaUsingEntity) {
