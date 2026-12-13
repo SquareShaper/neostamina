@@ -113,5 +113,12 @@
   "staminaattributes.server.actionCosts.stamina_cost_jumping": "Jumping",
 
   "gamerule.naturalStaminaRegeneration": "Naturally regenerate stamina",
-  "gamerule.naturalMaximumStamina": "Naturally available maximum stamina"
+  "gamerule.naturalMaximumStamina": "Naturally available maximum stamina",
+
+  "effect.neostamina.exhaustion": "Exhaustion",
+  "effect.neostamina.stamina_regeneration": "Stamina Regeneration",
+
+  "item.minecraft.potion.effect.stamina_regeneration": "Potion of Stamina Regeneration",
+  "item.minecraft.splash_potion.effect.stamina_regeneration": "Splash Potion of Stamina Regeneration",
+  "item.minecraft.lingering_potion.effect.stamina_regeneration": "Lingering Potion of Stamina Regeneration"
 }

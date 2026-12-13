@@ -20,6 +20,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.util.Hand;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import net.squareshaper.neostamina.Neostamina;
@@ -60,6 +61,9 @@ public abstract class LivingEntityMixin extends Entity implements StaminaUsingEn
 
     @Shadow
     public abstract @Nullable StatusEffectInstance getStatusEffect(RegistryEntry<StatusEffect> effect);
+
+    @Shadow
+    public abstract Hand getActiveHand();
 
     @Unique
     private int staminaTickTimer = 0;
@@ -249,6 +253,11 @@ public abstract class LivingEntityMixin extends Entity implements StaminaUsingEn
 
     @Inject(method = "tickItemStackUsage", at = @At("HEAD"))
     protected void neostamina$tickItemStackUsage(ItemStack stack, CallbackInfo ci) {
+        if ((Entity) this instanceof PlayerEntity player) { // evil cursed mixin trick to get instanceof for a mixin this
+            if (player.isCreative() || player.isSpectator()) {
+                return;
+            }
+        }
         if (stack.isIn(Neostamina.CONTINUOUS_USING_COSTS_STAMINA) && neostamina$getItemContinuousUseStaminaCost() > 0) {
             this.neostamina$addStamina(-neostamina$getItemContinuousUseStaminaCost(), Neostamina.SERVER_CONFIG.shouldDisableStaminaRegeneration.using_item_disables_stamina_regen);
         }
