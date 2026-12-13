@@ -3,12 +3,14 @@ package net.squareshaper.neostamina.effect;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectCategory;
+import net.minecraft.particle.ParticleTypes;
 import net.squareshaper.neostamina.Neostamina;
 import net.squareshaper.neostamina.entity.StaminaUsingEntity;
+import net.squareshaper.neostamina.registry.ParticleRegistry;
 
 public class StaminaRegenerationEffect extends StatusEffect {
     public StaminaRegenerationEffect(StatusEffectCategory category, int color) {
-        super(category, color);
+        super(category, color, ParticleRegistry.ENERGIZED_PARTICLE);
     }
 
     // TODO: Make milk not remove it

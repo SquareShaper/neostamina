@@ -120,5 +120,7 @@
 
   "item.minecraft.potion.effect.stamina_regeneration": "Potion of Stamina Regeneration",
   "item.minecraft.splash_potion.effect.stamina_regeneration": "Splash Potion of Stamina Regeneration",
-  "item.minecraft.lingering_potion.effect.stamina_regeneration": "Lingering Potion of Stamina Regeneration"
+  "item.minecraft.lingering_potion.effect.stamina_regeneration": "Lingering Potion of Stamina Regeneration",
+  "item.minecraft.tipped_arrow.effect.stamina_regeneration": "Arrow of Stamina Regeneration",
+  "item.neostamina.energy_powder": "Energy Powder"
 }

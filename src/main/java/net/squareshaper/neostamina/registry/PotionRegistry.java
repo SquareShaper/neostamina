@@ -2,6 +2,7 @@ package net.squareshaper.neostamina.registry;
 
 import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
 import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.Potions;
@@ -20,9 +21,9 @@ public class PotionRegistry {
 
     public static void init() {
         FabricBrewingRecipeRegistryBuilder.BUILD.register(builder -> {
-            builder.registerPotionRecipe(Potions.AWKWARD, Items.SUGAR, STAMINA_REGENERATION);
+            builder.registerPotionRecipe(Potions.AWKWARD, ItemRegistry.ENERGY_POWDER, STAMINA_REGENERATION);
             builder.registerPotionRecipe(STAMINA_REGENERATION, Items.REDSTONE, LONG_STAMINA_REGENERATION);
-            builder.registerPotionRecipe(STAMINA_REGENERATION, Items.GUNPOWDER, STRONG_STAMINA_REGENERATION);
+            builder.registerPotionRecipe(STAMINA_REGENERATION, Items.GLOWSTONE_DUST, STRONG_STAMINA_REGENERATION);
         });
     }
 

@@ -13,7 +13,7 @@ import net.squareshaper.neostamina.effect.StaminaRegenerationEffect;
 import net.squareshaper.neostamina.effect.StatusEffectPublic;
 
 public class StatusEffectsRegistry {
-    public static final RegistryEntry<StatusEffect> STAMINA_REGENERATION = register("stamina_regeneration", new StaminaRegenerationEffect(StatusEffectCategory.BENEFICIAL, 0xd4af37));
+    public static final RegistryEntry<StatusEffect> STAMINA_REGENERATION = register("stamina_regeneration", new StaminaRegenerationEffect(StatusEffectCategory.BENEFICIAL, 0xffa15e));
     public static final RegistryEntry<StatusEffect> EXHAUSTION = register("exhaustion", new StatusEffectPublic(StatusEffectCategory.HARMFUL, 0x63471a)
             .addAttributeModifier(EntityAttributes.GENERIC_ATTACK_DAMAGE, Identifier.ofVanilla("effect.weakness"), -4.0, EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
             .addAttributeModifier(EntityAttributes.GENERIC_MOVEMENT_SPEED, Identifier.ofVanilla("effect.slowness"), -0.15F, EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)

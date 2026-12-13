@@ -13,10 +13,7 @@ import net.minecraft.util.Identifier;
 import net.squareshaper.neostamina.config.ServerConfig;
 import net.squareshaper.neostamina.entity.StaminaUsingEntity;
 import net.squareshaper.neostamina.networking.UseStaminaPayload;
-import net.squareshaper.neostamina.registry.PayloadRegistry;
-import net.squareshaper.neostamina.registry.PotionRegistry;
-import net.squareshaper.neostamina.registry.ServerEventsRegistry;
-import net.squareshaper.neostamina.registry.StatusEffectsRegistry;
+import net.squareshaper.neostamina.registry.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -66,6 +63,8 @@ public class Neostamina implements ModInitializer {
 		StatusEffectsRegistry.init();
 		PotionRegistry.init();
 		PayloadRegistry.init();
+		ItemRegistry.init();
+		ParticleRegistry.init();
 
 		// is this scuffed?
 		ServerPlayNetworking.registerGlobalReceiver(UseStaminaPayload.ID, (payload, context) -> {
