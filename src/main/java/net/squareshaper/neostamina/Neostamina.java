@@ -29,6 +29,7 @@ public class Neostamina implements ModInitializer {
 	public static RegistryEntry<EntityAttribute> STAMINA_REGENERATION_EFFECT;
 	public static RegistryEntry<EntityAttribute> MIN_MAX_STAMINA;
 	public static RegistryEntry<EntityAttribute> MAX_STAMINA;
+	public static RegistryEntry<EntityAttribute> STAMINA_REGENERATION_DOUBLING_INTERVAL;
 	public static RegistryEntry<EntityAttribute> DEPLETED_STAMINA_REGENERATION_DELAY_THRESHOLD;
 	public static RegistryEntry<EntityAttribute> STAMINA_REGENERATION_DELAY_THRESHOLD;
 	public static RegistryEntry<EntityAttribute> STAMINA_TICK_THRESHOLD;

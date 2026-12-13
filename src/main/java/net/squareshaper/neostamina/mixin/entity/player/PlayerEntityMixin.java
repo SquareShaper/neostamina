@@ -83,6 +83,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements StaminaU
         cir.getReturnValue()
                 .add(Neostamina.MIN_MAX_STAMINA, 0.0)
                 .add(Neostamina.MAX_STAMINA, 0.0)
+                .add(Neostamina.STAMINA_REGENERATION_DOUBLING_INTERVAL, 0.0)
                 .add(Neostamina.DEPLETED_STAMINA_REGENERATION_DELAY_THRESHOLD, 0.0)
                 .add(Neostamina.STAMINA_REGENERATION_DELAY_THRESHOLD, 0.0)
                 .add(Neostamina.STAMINA_TICK_THRESHOLD, 0.0)
@@ -121,6 +122,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements StaminaU
         hashMultimap.put(Neostamina.STAMINA_REGENERATION_EFFECT, new EntityAttributeModifier(Neostamina.id("stamina_regeneration_effect_modifier"), Neostamina.SERVER_CONFIG.stamina_regeneration_effect, EntityAttributeModifier.Operation.ADD_VALUE));
         hashMultimap.put(Neostamina.MIN_MAX_STAMINA, new EntityAttributeModifier(Neostamina.id("natural_min_max_stamina_modifier"), Neostamina.SERVER_CONFIG.naturalPlayerAttributeValues.natural_min_max_stamina, EntityAttributeModifier.Operation.ADD_VALUE));
         hashMultimap.put(Neostamina.MAX_STAMINA, new EntityAttributeModifier(Neostamina.id("natural_max_stamina_modifier"), Neostamina.SERVER_CONFIG.naturalPlayerAttributeValues.natural_max_stamina, EntityAttributeModifier.Operation.ADD_VALUE));
+        hashMultimap.put(Neostamina.STAMINA_REGENERATION_DOUBLING_INTERVAL, new EntityAttributeModifier(Neostamina.id("natural_stamina_regeration_doubling_interval_modifier"), Neostamina.SERVER_CONFIG.naturalPlayerAttributeValues.natural_stamina_regeneration_doubling_interval, EntityAttributeModifier.Operation.ADD_VALUE));
         hashMultimap.put(Neostamina.DEPLETED_STAMINA_REGENERATION_DELAY_THRESHOLD, new EntityAttributeModifier(Neostamina.id("natural_depleted_stamina_regeneration_delay_threshold_modifier"), Neostamina.SERVER_CONFIG.naturalPlayerAttributeValues.natural_depleted_stamina_regeneration_delay_threshold, EntityAttributeModifier.Operation.ADD_VALUE));
         hashMultimap.put(Neostamina.STAMINA_REGENERATION_DELAY_THRESHOLD, new EntityAttributeModifier(Neostamina.id("natural_stamina_regeneration_delay_threshold_modifier"), Neostamina.SERVER_CONFIG.naturalPlayerAttributeValues.natural_stamina_regeneration_delay_threshold, EntityAttributeModifier.Operation.ADD_VALUE));
         hashMultimap.put(Neostamina.STAMINA_TICK_THRESHOLD, new EntityAttributeModifier(Neostamina.id("natural_stamina_tick_threshold_modifier"), Neostamina.SERVER_CONFIG.naturalPlayerAttributeValues.natural_stamina_tick_threshold, EntityAttributeModifier.Operation.ADD_VALUE));

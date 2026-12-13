@@ -97,6 +97,36 @@ public class ClientEventsRegistry {
                                 clientConfig.numberSettings.color.toInt()
                         );
                     }
+                    ResourceBarAPIClient.drawResourceNumber(
+                            minecraftClient,
+                            minecraftClient.textRenderer,
+                            matrixStack,
+                            RESOURCE_BAR_IDENTIFIER_STRING,
+                            MathHelper.ceil(((StaminaUsingEntity) playerEntity).neostamina$getStaminaRegenerationDoublingTimer()),
+                            MathHelper.ceil(((StaminaUsingEntity) playerEntity).neostamina$getStaminaRegenerationDoublingIntervalAttribute()),
+                            MathHelper.ceil(((StaminaUsingEntity) playerEntity).neostamina$getStaminaRegenerationDoublingIntervalAttribute()),
+                            originPos.getLeft(),
+                            originPos.getRight(),
+                            clientConfig.numberSettings.show_max_value,
+                            clientConfig.numberSettings.offset_x,
+                            clientConfig.numberSettings.offset_y + air_offset + armor_offset + hunger_offset + 20,
+                            clientConfig.numberSettings.color.toInt()
+                    );
+                    ResourceBarAPIClient.drawResourceNumber(
+                            minecraftClient,
+                            minecraftClient.textRenderer,
+                            matrixStack,
+                            RESOURCE_BAR_IDENTIFIER_STRING,
+                            MathHelper.ceil(((StaminaUsingEntity) playerEntity).neostamina$getStaminaRegenerationMultiplier()),
+                            100,
+                            100,
+                            originPos.getLeft(),
+                            originPos.getRight(),
+                            clientConfig.numberSettings.show_max_value,
+                            clientConfig.numberSettings.offset_x,
+                            clientConfig.numberSettings.offset_y + air_offset + armor_offset + hunger_offset + 40,
+                            clientConfig.numberSettings.color.toInt()
+                    );
                 }
             }
         });

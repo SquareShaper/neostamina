@@ -9,6 +9,10 @@ public interface StaminaUsingEntity {
 
     float neostamina$getRegeneratedStamina();
 
+    float neostamina$getStaminaRegenerationDoublingTimer();
+
+    float neostamina$getStaminaRegenerationMultiplier();
+
     float neostamina$getStaminaRegeneration();
 
     float neostamina$getUnreservedStamina();
@@ -16,6 +20,8 @@ public interface StaminaUsingEntity {
     float neostamina$getMaxStamina();
 
     float neostamina$getMaxStaminaAttribute();
+
+    float neostamina$getStaminaRegenerationDoublingIntervalAttribute();
 
     float neostamina$getReservedStamina();
 

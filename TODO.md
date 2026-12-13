@@ -29,7 +29,7 @@
 - [x] Make the stamina bar display only 10 bars for 2000 stamina
 - [x] Stamina is filled fully when waking up from sleeping (skipping the night)
 - [x] Make stamina regen while sneaking
-- [ ] Make stamina regen double if regenerating naturally for 30 seconds
+- [x] Make stamina regen double if regenerating naturally for 30 seconds
 - [ ] Make minimum maximum stamina dependent on difficulty
 - [ ] Make stamina regen doubling dependent on difficulty
 - [x] Make interacting only cost stamina when successful
@@ -39,7 +39,7 @@
 - [x] Should placing blocks be disallowed when out of stamina?
 - [x] What about other entity/block interactions?
 - [x] Fix stamina containers not rendering when at 0 / X>0 stamina
-- [ ] Fix config not staying between worlds
+- [ ] Fix config not staying between worlds?
 - [x] Fix stamina bar looking weird when having less than 20 hearts and absorption
 - [x] Add exhaustion effect
 - [ ] Check translation keys everywhere

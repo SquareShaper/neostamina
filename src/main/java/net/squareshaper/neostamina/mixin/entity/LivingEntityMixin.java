@@ -68,6 +68,8 @@ public abstract class LivingEntityMixin extends Entity implements StaminaUsingEn
     @Unique
     private int staminaRegenDoublingTimer = 0;
     @Unique
+    private int neostamina$staminaRegenMultiplier = 1;
+    @Unique
     private int depletedStaminaRegenerationDelayTimer = 0;
     @Unique
     private int staminaRegenerationDelayTimer = 0;
@@ -103,6 +105,7 @@ public abstract class LivingEntityMixin extends Entity implements StaminaUsingEn
                 .add(Neostamina.STAMINA_REGENERATION)
                 .add(Neostamina.MIN_MAX_STAMINA)
                 .add(Neostamina.MAX_STAMINA)
+                .add(Neostamina.STAMINA_REGENERATION_DOUBLING_INTERVAL)
                 .add(Neostamina.DEPLETED_STAMINA_REGENERATION_DELAY_THRESHOLD)
                 .add(Neostamina.STAMINA_REGENERATION_DELAY_THRESHOLD)
                 .add(Neostamina.STAMINA_TICK_THRESHOLD)
@@ -197,11 +200,16 @@ public abstract class LivingEntityMixin extends Entity implements StaminaUsingEn
             }
 
             // Actually regenerate the players stamina
-            if (this.staminaTickTimer > this.neostamina$getStaminaTickThreshold()
+            if (this.staminaTickTimer >= this.neostamina$getStaminaTickThreshold()
                             && this.depletedStaminaRegenerationDelayTimer > this.neostamina$getDepletedStaminaRegenerationDelayThreshold()
                             && this.staminaRegenerationDelayTimer > this.neostamina$getStaminaRegenerationDelayThreshold()) {
                 if (this.neostamina$getStamina() < this.neostamina$getUnreservedStamina()) {
                     this.neostamina$addStamina(this.neostamina$getRegeneratedStamina(), false);
+                    this.staminaRegenDoublingTimer++;
+                    if (this.staminaRegenDoublingTimer >= this.neostamina$getStaminaRegenerationDoublingIntervalAttribute()) {
+                        this.neostamina$staminaRegenMultiplier++;
+                        this.staminaRegenDoublingTimer = 0;
+                    }
                 }
 
                 if (this.neostamina$getStamina() > this.neostamina$getUnreservedStamina() || this.neostamina$getRegeneratedStamina() < 0) {
@@ -264,7 +272,17 @@ public abstract class LivingEntityMixin extends Entity implements StaminaUsingEn
     @Override
     public float neostamina$getRegeneratedStamina() {
         // this.staminaRegenDoublingTimer * this.neostamina$getStaminaTickThreshold() should be twenty times the amount of seconds passed since starting regeneration, always
-        return this.neostamina$getStaminaRegeneration() * (1 + ((this.staminaRegenDoublingTimer * this.neostamina$getStaminaTickThreshold()) % Neostamina.SERVER_CONFIG.stamina_regeneration_doubling_interval));
+        return this.neostamina$getStaminaRegeneration() * this.neostamina$staminaRegenMultiplier;
+    }
+
+    @Override
+    public float neostamina$getStaminaRegenerationDoublingTimer() {
+        return this.staminaRegenDoublingTimer;
+    }
+
+    @Override
+    public float neostamina$getStaminaRegenerationMultiplier() {
+        return this.neostamina$staminaRegenMultiplier;
     }
 
     @Override
@@ -284,6 +302,9 @@ public abstract class LivingEntityMixin extends Entity implements StaminaUsingEn
 
     @Override
     public float neostamina$getMaxStaminaAttribute() {return (float) this.getAttributeValue(Neostamina.MAX_STAMINA);}
+
+    @Override
+    public float neostamina$getStaminaRegenerationDoublingIntervalAttribute() {return (float) this.getAttributeValue(Neostamina.STAMINA_REGENERATION_DOUBLING_INTERVAL);}
 
     @Override
     public float neostamina$getReservedStamina() {
@@ -387,6 +408,8 @@ public abstract class LivingEntityMixin extends Entity implements StaminaUsingEn
         if (shouldPauseRegeneration) {
             this.staminaRegenerationDelayTimer = 0;
             this.staminaTickTimer = 0;
+            this.neostamina$staminaRegenMultiplier = 1;
+            this.staminaRegenDoublingTimer = 0;
         }
     }
 
